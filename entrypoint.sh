@@ -1,9 +1,16 @@
 #!/bin/sh
 set -euo pipefail
 
+# IP tables rules
+# SNAT traffic out eth0 interface
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+
+# Allow traffic between interfaces
+iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT
+iptables -A FORWARD -i eth0 -o eth1 -m state --state RELATED,ESTABLISHED -j ACCEPT
+
 # Start services in background
 /usr/sbin/dnsmasq --no-daemon --no-resolv &
-# /usr/sbin/dnsmasq --conf-file="$conf" --no-daemon --no-resolv &
 PID_DNSMASQ=$!
 
 # Example: replace with your actual webdir startup command
