@@ -10,7 +10,7 @@ RUN mkdir -p /etc/default/ && \
     rm -f /etc/dnsmasq.conf && \
     rm -rf /tmp/* /var/cache/apk/*
 
-RUN mkdir -p /opt/ztp
+RUN mkdir -p /opt/ztp/dnsmasq && mkdir -p /opt/ztp/tftp && mkdir -p /opt/ztp/configs
 
 COPY --chmod=664 dnsmasq.conf /etc/dnsmasq.default
 
